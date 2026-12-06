@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gavin Stein Design Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#ffffff, #161615);
+      --ink: light-dark(#151515, #ecebe8);
+      --mute: light-dark(#5c5c58, #a9a8a3);
+      --plane: light-dark(#efefec, #22221f);
+      --rule: light-dark(#cfcfca, #3a3a36);
+      --acc: light-dark(#d9480f, #ff7a3d)
+    }
+
+    * {
+      box-sizing: border-box;
+      min-width: 0
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16.5px/1.6 "Hanken Grotesk", system-ui, sans-serif;
+      overflow-x: clip
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.1;
+      text-wrap: balance;
+      margin: 0
+    }
+
+    h2 {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 700
+    }
+
+    h3 {
+      font-size: 21px;
+      font-weight: 600;
+      margin: 34px 0 8px
+    }
+
+    p {
+      margin: 0 0 14px;
+      max-width: 72ch
+    }
+
+    a {
+      color: var(--acc)
+    }
+
+    .band {
+      padding: clamp(28px, 4vw, 60px) max(5vw, 16px)
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto
+    }
+
+    pre,
+    .scroll {
+      overflow-x: auto
+    }
+
+    html {
+      scroll-padding-top: 64px;
+      scroll-behavior: smooth
+    }
+
+    #top {
+      scroll-margin-top: 0
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important
+      }
+    }
+
+    @media(max-width:600px) {
+      table {
+        font-size: 13px
+      }
+
+      .stack thead {
+        display: none
+      }
+
+      .stack tr {
+        display: grid;
+        padding-block: 10px;
+        border-bottom: 1px solid var(--rule)
+      }
+
+      .stack td {
+        display: flow-root;
+        border: 0;
+        padding: 3px 0;
+        padding-inline-start: 8em;
+        text-align: start
+      }
+
+      .stack td::before {
+        content: attr(data-l);
+        float: inline-start;
+        width: 7.5em;
+        margin-inline-start: -8em;
+        white-space: normal;
+        color: var(--mute)
+      }
+
+      .stack td:empty {
+        display: none
+      }
+    }
+  </style>
+  <script>
+    new MutationObserver(() => {
+      for (const c of document.querySelectorAll('.stack td:not([data-l])')) {
+        let i = 0,
+          p = c;
+        while (p = p.previousElementSibling) i += p.colSpan;
+        c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || ''
+      }
+    }).observe(document, {
+      childList: true,
+      subtree: true
+    })
+  </script>
+</head>
+
+<body>
+
+  <style>
+    .chain {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px max(5vw, 16px);
+      border-bottom: 1px solid var(--rule);
+      font-size: 14px;
+      background: var(--plane)
+    }
+
+    .chain a {
+      text-decoration: none;
+      font-weight: 600
+    }
+
+    .chain span {
+      color: var(--mute)
+    }
+  </style>
+  <nav class="chain" id="top" aria-label="Rube Goldberg machine order">
+    <a href="#prev-link" id="prev">&larr; #24 Minjae Kim</a>
+    <span>Course-wide Rube Goldberg machine, subsystem 25 of 49</span>
+    <a href="#next-link" id="next">#26 Leticia Flores-Zavala &rarr;</a>
+  </nav>
+
+  <style>
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: clamp(20px, 4vw, 48px);
+      align-items: center
+    }
+
+    .hero .kick {
+      font-size: 15px;
+      color: var(--mute);
+      margin-bottom: 12px
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 52px);
+      font-weight: 700;
+      line-height: 1.05
+    }
+
+    .hero p.lead {
+      font-size: 18px;
+      margin-top: 16px
+    }
+
+    .sheet {
+      border: 1.5px solid var(--ink);
+      padding: 6px;
+      background: var(--bg)
+    }
+
+    .sheet img {
+      display: block;
+      width: 100%;
+      height: auto
+    }
+
+    .tb {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border: 1.5px solid var(--ink);
+      border-top: 0
+    }
+
+    .tb div {
+      padding: 8px 10px;
+      border-right: 1px solid var(--ink)
+    }
+
+    .tb div:last-child {
+      border-right: 0
+    }
+
+    .tb small {
+      display: block;
+      font-size: 13px;
+      color: var(--mute)
+    }
+
+    .tb b {
+      font-size: clamp(18px, 2.4vw, 24px);
+      white-space: nowrap
+    }
+
+    @media(max-width:820px) {
+      .hero {
+        grid-template-columns: 1fr
+      }
+
+      .tb {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+
+      .tb div:nth-child(2) {
+        border-right: 0
+      }
+
+      .tb div:nth-child(-n+2) {
+        border-bottom: 1px solid var(--ink)
+      }
+    }
+  </style>
+  <header class="band">
+    <div class="wrap hero">
+      <div>
+        <div class="kick">ME 382 Introduction to Design, Oregon State University Ecampus, Fall 2026</div>
+        <h1>#25 Gavin Stein: a servo-released ball ramp</h1>
+        <p class="lead">A ball from the subsystem before mine hits a button. Then, an Arduino triggers a servo, the servo pushes a 25.4 mm steel ball off a magnetic ledge, and the ball rolls down a curved ramp and leaves my subsystem 50 mm off the ground for the next one.</p>
+        <p>This page walks through the whole design process from the first stakeholder list to the final 3D printing drawings.</p>
+      </div>
+      <figure style="margin:0">
+        <div class="sheet"><img src="img/final_render.jpg" alt="Final Fusion 360 assembly of the servo-released ball ramp" width="1600" height="886"></div>
+        <div class="tb">
+          <div><small>Ball exit speed (ideal)</small><b>0.92 m/s</b></div>
+          <div><small>Time down the ramp</small><b>0.36 s</b></div>
+          <div><small>Output height</small><b>50 mm</b></div>
+          <div><small>Custom printed parts</small><b>3</b></div>
+        </div>
+      </figure>
+    </div>
+  </header>
+
+  <style>
+    .toc {
+      display: flex;
+      gap: 6px 22px;
+      padding: 12px max(5vw, 16px);
+      border-block: 1px solid var(--rule);
+      background: var(--bg);
+      font-weight: 600;
+      font-size: 15px;
+      white-space: nowrap
+    }
+
+    .toc a {
+      color: var(--ink);
+      text-decoration: none;
+      flex: none
+    }
+
+    .toc a:hover {
+      color: var(--acc)
+    }
+
+    @media(min-width:900px) {
+      .toc {
+        position: sticky;
+        top: 0;
+        z-index: 5
+      }
+    }
+  </style>
+  <nav class="toc scroll" aria-label="Sections">
+    <a href="#phase1">1. Problem and requirements</a>
+    <a href="#phase2">2. Original solution</a>
+    <a href="#phase3">3. Detailed design and simulation</a>
+    <a href="#phase4">4. Evaluation and reflection</a>
+  </nav>
+
+  <style>
+    .phase {
+      border-top: 1.5px solid var(--ink)
+    }
+
+    .phase>.wrap>header {
+      display: flex;
+      gap: 18px;
+      align-items: baseline;
+      margin-bottom: 22px
+    }
+
+    .num {
+      font-size: clamp(40px, 6vw, 64px);
+      font-weight: 700;
+      color: var(--acc);
+      line-height: 1
+    }
+
+    .el {
+      font-size: 14px;
+      color: var(--mute);
+      margin: 0 0 4px;
+      font-weight: 600
+    }
+
+    figure {
+      margin: 22px 0
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--rule);
+      background: #fff;
+      cursor: zoom-in
+    }
+
+    figcaption {
+      font-size: 14px;
+      color: var(--mute);
+      margin-top: 6px;
+      max-width: 80ch
+    }
+
+    .two {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px
+    }
+
+    .three {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px
+    }
+
+    @media(max-width:700px) {
+
+      .two,
+      .three {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .grid9 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px
+    }
+
+    .grid9 figure {
+      margin: 0
+    }
+
+    .grid9 figcaption {
+      font-size: 13px
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 14px 0 6px;
+      font-size: 15px
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid var(--rule);
+      padding: 7px 8px;
+      text-align: left;
+      vertical-align: top
+    }
+
+    thead th {
+      border-bottom: 1.5px solid var(--ink);
+      font-weight: 600
+    }
+
+    td.n,
+    th.n {
+      text-align: right;
+      white-space: nowrap
+    }
+
+    .cap {
+      font-size: 14px;
+      color: var(--mute);
+      margin: 0 0 18px
+    }
+
+    .eq {
+      background: var(--plane);
+      padding: 12px 16px;
+      margin: 10px 0 16px;
+      font-variant-numeric: tabular-nums;
+      max-width: 72ch
+    }
+
+    .eq div {
+      white-space: nowrap;
+      overflow-x: auto
+    }
+
+    .note {
+      border-left: 3px solid var(--acc);
+      padding: 4px 0 4px 14px;
+      margin: 16px 0;
+      max-width: 72ch
+    }
+
+    .bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 5px 0;
+      font-size: 14px
+    }
+
+    .bar span:first-child {
+      width: 13em;
+      flex: none
+    }
+
+    .bar i {
+      display: block;
+      height: 14px;
+      background: var(--acc)
+    }
+
+    .bar em {
+      font-style: normal;
+      color: var(--mute);
+      white-space: nowrap
+    }
+
+    @media(max-width:600px) {
+      .bar span:first-child {
+        width: 8.5em
+      }
+    }
+
+    .todo {
+      border: 1.5px dashed var(--acc);
+      padding: 12px 16px;
+      margin: 16px 0;
+      max-width: 72ch
+    }
+  </style>
+
+  <!-- Phase 1 -->
+  <section class="band phase" id="phase1">
+    <div class="wrap">
+      <header><span class="num">1</span>
+        <h2>Presenting and justifying the problem and its requirements</h2>
+      </header>
+
+      <p class="el">Element A: Presentation and justification of the problem</p>
+      <h3>1.1 The problem</h3>
+      <p>The whole ME 382 class is building one long Rube Goldberg machine, with 49 people each designing one piece. The goal is to have all of these pieces link together where each person’s system triggers the next. I'm number 25, so my job is to take whatever Minjae Kim (#24) sends me and turn it into something Leticia Flores-Zavala (#26) can use. If my subsystem doesn't take the input or give the output I promised, the whole chain would stop because of me.</p>
+      <p>There are also a couple of rules. Each subsystem needs at least one function that converts electrical energy, it needs original parts that can be 3D printed, and the whole design process has to be documented so someone else could follow it. I also wanted this project to be built with the tools and parts I already have in my shop (a 3D printer, lathe, mill, electrical components, and some ball bearings), so this project feels a little bit more “real.”</p>
+
+      <h3>1.2 Stakeholders</h3>
+      <p>I started with the people directly involved with my system and then started looking at the whole class and bigger picture. I did my best to try and keep each piece a little different.</p>
+      <div class="scroll">
+        <table class="stack">
+          <thead>
+            <tr>
+              <th>Tier</th>
+              <th>Stakeholder</th>
+              <th>Need</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1st</td>
+              <td>Me, designer and builder</td>
+              <td>Realistic to build and test with the time, tools and equipment I have.</td>
+            </tr>
+            <tr>
+              <td>1st</td>
+              <td>Student before me (#24)</td>
+              <td>My subsystem has to accept their output and handle small changes in position or force during the design process.</td>
+            </tr>
+            <tr>
+              <td>1st</td>
+              <td>Student after me (#26)</td>
+              <td>My output has to be predictable and clearly communicated, and any changes get reported right away.</td>
+            </tr>
+            <tr>
+              <td>1st</td>
+              <td>Other students in the chain</td>
+              <td>Reliable, so it doesn't stop the whole machine.</td>
+            </tr>
+            <tr>
+              <td>1st</td>
+              <td>Dr. Kang</td>
+              <td>Well documented, functional system with original parts that can be 3D printed.</td>
+            </tr>
+            <tr>
+              <td>2nd</td>
+              <td>Students helping with setup or testing</td>
+              <td>Easy to reset and run again without a lot of extra work.</td>
+            </tr>
+            <tr>
+              <td>2nd</td>
+              <td>Future employer or portfolio reviewer</td>
+              <td>Input, output and design choices easy to understand, even for someone that isn’t an engineer.</td>
+            </tr>
+            <tr>
+              <td>2nd</td>
+              <td>Potential sponsor or investor</td>
+              <td>No wasted material or money.</td>
+            </tr>
+            <tr>
+              <td>2nd</td>
+              <td>OSU Mechanical Engineering program</td>
+              <td>Fits on an average 3D printer build plate and is practical.</td>
+            </tr>
+            <tr>
+              <td>3rd</td>
+              <td>OSU Environmental Health and Safety</td>
+              <td>Not dangerous during normal use.</td>
+            </tr>
+            <tr>
+              <td>3rd</td>
+              <td>Other Rube Goldberg and STEM designers</td>
+              <td>Entertaining and fun to watch.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">Table 1. Stakeholders and their needs (Homework 2).</p>
+
+      <p>I then had each stakeholder split up and put everything into a house of quality. Adding up all eleven stakeholders gave me a priority order. Reliability came out on top by a lot, since almost every stakeholder cared about it, also safety and documentation came out pretty high as well.</p>
+      <div id="prio"></div>
+      <p class="cap">Figure 1. Customer need priority, summed importance across all 11 stakeholders from my House of Quality (shown as a share of the total).</p>
+
+      <p class="el">Element B: Documentation and analysis of products with similar function</p>
+      <h3>1.3 Benchmarking</h3>
+      <p>I picked three products that handle motion and chain reactions in a few different ways. GraviTrax is mostly mechanical and gravity based, LEGO Chain Reactions uses some simple mechanical LEGO pieces to build machines, and Snap Circuits Motion has some mechanical parts and some simple electronics, and I actually had one when I was a kid. I think these three give me a few different ways to compare what already works when it comes to a system like this and where there might be some room for improvement.</p>
+      <p><b>GraviTrax Starter Set.</b> GraviTrax is probably the closest of the three to a normal Rube Goldberg setup. The starter set has more than 120 parts. It uses gravity, metal marbles, tracks, switches, a magnetic cannon, and other modular pieces without needing batteries or a controller. The biggest advantage I can see is that there are a lot of different ways to rebuild it, which is fitting for this project because the input and output on something like this could change if my partners need to change their design. Some of the pieces take more effort to reset, and the bigger the system gets, the more chances there are for a failure. Someone in a review mentioned that the magnetic cannon was “hard to reset.”</p>
+      <p><b>LEGO Chain Reactions.</b> LEGO Chain Reactions is probably the simplest of the three. The kit only has 33 LEGO pieces, six balls, string, paper ramps, and instructions for 10 different machines that swing, pivot, roll, lift, and drop. I also noticed that the systems can be connected together, which is a great comparison for this project having the whole class involved. Everything seems simple and easy to rearrange, but the kit is really meant to work with LEGO pieces you already own, and one review said it would probably need more pieces. So, this might not be a one-off product, but if you already have LEGO it makes sense. Modularity is really LEGO’s whole brand.</p>
+      <p><b>Snap Circuits Motion.</b> I really wanted this in the list because I got one for Christmas when I was a kid. My brother and I loved it. It has more than 50 parts and more than 165 projects using gears, pulleys, a fan, a motion detector, and simple circuits. It runs on four AA batteries and everything snaps together without soldering. It always reminded me of electronic LEGOs. There were some intuitive instructions and I think it is a good intro to electrical fundamentals for kids. The reviews were mostly positive, other than people saying it takes some patience and the occasional broken part.</p>
+      <div class="scroll">
+        <table class="stack">
+          <thead>
+            <tr>
+              <th>Need</th>
+              <th class="n">GraviTrax</th>
+              <th class="n">LEGO Chain Reactions</th>
+              <th class="n">Snap Motion</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Buildable with available time and tools</td>
+              <td class="n">5</td>
+              <td class="n">5</td>
+              <td class="n">4</td>
+            </tr>
+            <tr>
+              <td>Accepts input variation</td>
+              <td class="n">4</td>
+              <td class="n">4</td>
+              <td class="n">3</td>
+            </tr>
+            <tr>
+              <td>Predictable output</td>
+              <td class="n">4</td>
+              <td class="n">4</td>
+              <td class="n">4</td>
+            </tr>
+            <tr>
+              <td>Reliable over repeated runs</td>
+              <td class="n">4</td>
+              <td class="n">3</td>
+              <td class="n">4</td>
+            </tr>
+            <tr>
+              <td>Original 3D-print design</td>
+              <td class="n">1</td>
+              <td class="n">1</td>
+              <td class="n">1</td>
+            </tr>
+            <tr>
+              <td>Easy to reset</td>
+              <td class="n">3</td>
+              <td class="n">3</td>
+              <td class="n">4</td>
+            </tr>
+            <tr>
+              <td>Clear documentation</td>
+              <td class="n">4</td>
+              <td class="n">5</td>
+              <td class="n">5</td>
+            </tr>
+            <tr>
+              <td>Material and cost efficiency</td>
+              <td class="n">3</td>
+              <td class="n">3</td>
+              <td class="n">3</td>
+            </tr>
+            <tr>
+              <td>Reasonable size</td>
+              <td class="n">3</td>
+              <td class="n">4</td>
+              <td class="n">4</td>
+            </tr>
+            <tr>
+              <td>Safety</td>
+              <td class="n">4</td>
+              <td class="n">4</td>
+              <td class="n">4</td>
+            </tr>
+            <tr>
+              <td>Interesting and original</td>
+              <td class="n">5</td>
+              <td class="n">5</td>
+              <td class="n">4</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">Table 2. Benchmark ratings, 1 to 5 (Homework 2).</p>
+      <p>None of these are original 3D printed parts, which is kind of the whole point of this project. The two things I really wanted to do better than these were making my system more reliable and easier to reset.</p>
+
+      <p class="el">Element C: Presentation and justification of solution design requirements</p>
+      <h3>1.4 Engineering specifications</h3>
+      <p>These are the engineering specs I came up with for the House of Quality. I kept them pretty broad on purpose because I didn't know the final mechanism yet, so I expected some of these numbers to change once I got further into the design side of things. They're listed in order of priority based on the House of Quality.</p>
+      <div class="scroll">
+        <table class="stack">
+          <thead>
+            <tr>
+              <th>Priority</th>
+              <th>Engineering specification</th>
+              <th>Main need</th>
+              <th>Unit</th>
+              <th>Dir.</th>
+              <th class="n">Min</th>
+              <th class="n">Target</th>
+              <th class="n">Max</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Successful operating cycles</td>
+              <td>Reliable</td>
+              <td>%</td>
+              <td>&uarr;</td>
+              <td class="n">80</td>
+              <td class="n">95</td>
+              <td class="n">100</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Output location reliability between runs</td>
+              <td>Reliable, predictable</td>
+              <td>mm</td>
+              <td>&darr;</td>
+              <td class="n">0</td>
+              <td class="n">10</td>
+              <td class="n">25</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Exposed hazards during normal operation</td>
+              <td>Safety</td>
+              <td>#</td>
+              <td>&darr;</td>
+              <td class="n">0</td>
+              <td class="n">0</td>
+              <td class="n">1</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Interface requirements documented</td>
+              <td>Clear documentation</td>
+              <td>%</td>
+              <td>&uarr;</td>
+              <td class="n">75</td>
+              <td class="n">100</td>
+              <td class="n">100</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>Reset time</td>
+              <td>Easy to reset</td>
+              <td>s</td>
+              <td>&darr;</td>
+              <td class="n">5</td>
+              <td class="n">30</td>
+              <td class="n">120</td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>Total build and assembly time</td>
+              <td>Buildable</td>
+              <td>h</td>
+              <td>&darr;</td>
+              <td class="n">2</td>
+              <td class="n">6</td>
+              <td class="n">12</td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>Original 3D-printed components</td>
+              <td>Original design</td>
+              <td>#</td>
+              <td>&uarr;</td>
+              <td class="n">1</td>
+              <td class="n">2</td>
+              <td class="n">4</td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>Maximum footprint</td>
+              <td>Reasonable size</td>
+              <td>mm</td>
+              <td>&darr;</td>
+              <td class="n">100</td>
+              <td class="n">220</td>
+              <td class="n">256</td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td>3D-printed material mass</td>
+              <td>Material and cost</td>
+              <td>g</td>
+              <td>&darr;</td>
+              <td class="n">25</td>
+              <td class="n">150</td>
+              <td class="n">300</td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td>Input location tolerance</td>
+              <td>Accepts input variation</td>
+              <td>mm</td>
+              <td>&uarr;</td>
+              <td class="n">5</td>
+              <td class="n">20</td>
+              <td class="n">40</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">Table 3. Engineering specifications in priority order (Homework 2, carried into Homework 4).</p>
+      <p>The 256 mm max footprint comes from the build plate on my printer, so every part can be printed in one piece. I did not add an engineering spec for the interesting/original need because I don't think there is a useful engineering unit for that one.</p>
+      <p>My neighbors told me where my inputs and outputs needed to be. In the Module 6 discussion Leticia said that a 25.4 mm steel ball at a 50 mm output height would work with her receiving track. The input side was a little harder. I had a hard time getting an answer on Minjae's output. I was told it was going to be a falling weight, but after looking at his drawing I saw that he used a falling weight in his system but his output was actually a rolling ball. I just decided to keep all of my input and output locations variable so I can change them on the fly if I need to.</p>
+      <figure><img src="img/hoq.jpg" alt="House of Quality spreadsheet" width="2000" height="1216" loading="lazy">
+        <figcaption>Figure 2. My House of Quality from Homework 2, with the stakeholder weights, spec relationships, benchmarks, and targets. Click any figure to make it bigger.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Phase 2 -->
+  <section class="band phase" id="phase2">
+    <div class="wrap">
+      <header><span class="num">2</span>
+        <h2>Generating and analyzing an original solution</h2>
+      </header>
+
+      <p class="el">Element D: Design for function</p>
+      <h3>2.1 Functions</h3>
+      <p>Before thinking about any parts, I listed what the subsystem actually needs to do. I kept these functions pretty broad because I still didn't know the exact input and output I would get from the students around me.</p>
+      <div class="scroll">
+        <table class="stack">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Function</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Import mechanical energy</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Convert mechanical energy to control signal</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Actuate electrical energy</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Convert electrical energy to rotational mechanical energy</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>Convert rotational mechanical energy to translational mechanical energy</td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>Store solid object</td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>Position solid object</td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>Guide solid object</td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td>Export mechanical energy</td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td>Export solid object</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">Table 4. Function list (Homework 3).</p>
+      <p>The powered part is function 4, converting electrical energy into rotational mechanical energy. This was a requirement for this assignment and the first time I’ve used mechatronics for anything. I left the actual components out of the function because it seemed a little early at this stage to be locking in any specific hardware.</p>
+      <figure><img src="img/function.jpg" alt="Function structure diagram" width="1800" height="999" loading="lazy">
+        <figcaption>Figure 3. Function structure from Homework 3. The incoming mechanical energy becomes a control signal, which turns on the electrical energy, which then turns into rotation and a push on the ball. The ball is guided down the ramp and out to the next subsystem. I also included heat, sound, and friction losses.</figcaption>
+      </figure>
+      <p>In Homework 4 I went back and only kept the four functions that seemed most useful for concept generation: sensing the input, creating motion, making that motion do something useful, and getting energy to transfer to the next system.</p>
+
+      <p class="el">Element E: Design concept generation, analysis and selection</p>
+      <h3>2.2 Morphology and nine concepts</h3>
+      <p>For each of those four functions I came up with three seed ideas. For example, the input could be a tab pressing a button, a lever pressing a switch, or an impact plate tipping a ball, and the motion could come from a servo motor, a stepper, or a small DC motor.</p>
+      <p>Minjae, who is directly ahead of me, gave three possible outputs: a rolling ball, a horizontal push, or a falling weight. I used those as my three inputs and crossed them with my three outputs (rolling ball, horizontal push, and pulling force) to get nine concepts.</p>
+      <div class="grid9">
+        <figure><img src="img/concept0.jpg" alt="Concept 1.1" loading="lazy" width="900" height="1164">
+          <figcaption>1.1 Rolling ball in, rolling ball out</figcaption>
+        </figure>
+        <figure><img src="img/concept1.jpg" alt="Concept 1.2" loading="lazy" width="900" height="1164">
+          <figcaption>1.2 Push in, rolling ball out</figcaption>
+        </figure>
+        <figure><img src="img/concept2.jpg" alt="Concept 1.3" loading="lazy" width="900" height="1164">
+          <figcaption>1.3 Falling weight in, rolling ball out</figcaption>
+        </figure>
+        <figure><img src="img/concept3.jpg" alt="Concept 2.1" loading="lazy" width="900" height="1164">
+          <figcaption>2.1 Rolling ball in, push out</figcaption>
+        </figure>
+        <figure><img src="img/concept4.jpg" alt="Concept 2.2" loading="lazy" width="900" height="1164">
+          <figcaption>2.2 Push in, push out</figcaption>
+        </figure>
+        <figure><img src="img/concept5.jpg" alt="Concept 2.3" loading="lazy" width="900" height="1164">
+          <figcaption>2.3 Falling weight in, push out</figcaption>
+        </figure>
+        <figure><img src="img/concept6.jpg" alt="Concept 3.1" loading="lazy" width="900" height="1164">
+          <figcaption>3.1 Rolling ball in, cable pull out</figcaption>
+        </figure>
+        <figure><img src="img/concept7.jpg" alt="Concept 3.2" loading="lazy" width="900" height="1164">
+          <figcaption>3.2 Push in, cable pull out</figcaption>
+        </figure>
+        <figure><img src="img/concept8.jpg" alt="Concept 3.3" loading="lazy" width="900" height="1164">
+          <figcaption>3.3 Falling weight in, cable pull out</figcaption>
+        </figure>
+      </div>
+      <p class="cap" style="margin-top:8px">Figure 4. The nine Homework 4 concepts. The first number is my output, the second is Minjae's input.</p>
+
+      <h3>2.3 Pugh chart</h3>
+      <p>I compared all nine concepts in a Pugh chart using the requirements I had been using for the whole course. I weighted reliability, how easy it was to build, and a clear output the highest because I want something that works consistently and is realistic for me to build and test. I used Concept 1.3 as my datum.</p>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Design objective</th>
+              <th class="n">Wt.</th>
+              <th class="n">1.1</th>
+              <th class="n">1.2</th>
+              <th class="n">1.3</th>
+              <th class="n">2.1</th>
+              <th class="n">2.2</th>
+              <th class="n">2.3</th>
+              <th class="n">3.1</th>
+              <th class="n">3.2</th>
+              <th class="n">3.3</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Reliability and repeatability</td>
+              <td class="n">5</td>
+              <td class="n">S</td>
+              <td class="n">+</td>
+              <td class="n">D</td>
+              <td class="n">-</td>
+              <td class="n">-</td>
+              <td class="n">-</td>
+              <td class="n">-</td>
+              <td class="n">-</td>
+              <td class="n">-</td>
+            </tr>
+            <tr>
+              <td>Simple to build and test</td>
+              <td class="n">5</td>
+              <td class="n">S</td>
+              <td class="n">S</td>
+              <td class="n">D</td>
+              <td class="n">-</td>
+              <td class="n">-</td>
+              <td class="n">-</td>
+              <td class="n">-</td>
+              <td class="n">-</td>
+              <td class="n">-</td>
+            </tr>
+            <tr>
+              <td>Easy to reset</td>
+              <td class="n">4</td>
+              <td class="n">+</td>
+              <td class="n">+</td>
+              <td class="n">D</td>
+              <td class="n">-</td>
+              <td class="n">-</td>
+              <td class="n">-</td>
+              <td class="n">-</td>
+              <td class="n">-</td>
+              <td class="n">-</td>
+            </tr>
+            <tr>
+              <td>Uses parts I already have</td>
+              <td class="n">4</td>
+              <td class="n">S</td>
+              <td class="n">S</td>
+              <td class="n">D</td>
+              <td class="n">S</td>
+              <td class="n">S</td>
+              <td class="n">S</td>
+              <td class="n">-</td>
+              <td class="n">-</td>
+              <td class="n">-</td>
+            </tr>
+            <tr>
+              <td>Safe during normal operation</td>
+              <td class="n">4</td>
+              <td class="n">S</td>
+              <td class="n">S</td>
+              <td class="n">D</td>
+              <td class="n">S</td>
+              <td class="n">S</td>
+              <td class="n">-</td>
+              <td class="n">S</td>
+              <td class="n">S</td>
+              <td class="n">-</td>
+            </tr>
+            <tr>
+              <td>Adjustable input and output location</td>
+              <td class="n">3</td>
+              <td class="n">S</td>
+              <td class="n">+</td>
+              <td class="n">D</td>
+              <td class="n">S</td>
+              <td class="n">S</td>
+              <td class="n">S</td>
+              <td class="n">+</td>
+              <td class="n">+</td>
+              <td class="n">+</td>
+            </tr>
+            <tr>
+              <td>Compact footprint</td>
+              <td class="n">3</td>
+              <td class="n">S</td>
+              <td class="n">S</td>
+              <td class="n">D</td>
+              <td class="n">-</td>
+              <td class="n">-</td>
+              <td class="n">-</td>
+              <td class="n">-</td>
+              <td class="n">-</td>
+              <td class="n">-</td>
+            </tr>
+            <tr>
+              <td>Clear output for next subsystem</td>
+              <td class="n">5</td>
+              <td class="n">S</td>
+              <td class="n">S</td>
+              <td class="n">D</td>
+              <td class="n">+</td>
+              <td class="n">+</td>
+              <td class="n">+</td>
+              <td class="n">+</td>
+              <td class="n">+</td>
+              <td class="n">+</td>
+            </tr>
+            <tr>
+              <th>Weighted total</th>
+              <th></th>
+              <th class="n">4</th>
+              <th class="n">12</th>
+              <th class="n">0</th>
+              <th class="n">-12</th>
+              <th class="n">-12</th>
+              <th class="n">-16</th>
+              <th class="n">-13</th>
+              <th class="n">-13</th>
+              <th class="n">-17</th>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">Table 5. Weighted Pugh chart (Homework 5). D = datum, S = same as datum.</p>
+      <p>The rolling-ball concepts were the strongest group by a lot, so I moved forward with the rolling ball as my output. Really, this was just the most straightforward given my tools and the timeframe of this project, though going back I might have chosen something different because it seems to have been a pretty common choice throughout the class. Around this time Minjae picked a falling weight (about 1-3 lb dropping 1-2 ft) as his output, so my three detailed concepts all take in a falling weight and send out a rolling ball, just with different ways of releasing it.</p>
+
+      <h3>2.4 Three detailed concepts and the final pick</h3>
+      <div class="three">
+        <figure><img src="img/detail1.jpg" alt="Detailed concept 1 servo-pushed ball ramp" loading="lazy" width="1275" height="1650">
+          <figcaption>Concept 1, servo-pushed ball ramp. A switch triggers an Arduino, and a servo arm pushes the ball onto a printed ramp.</figcaption>
+        </figure>
+        <figure><img src="img/detail2.jpg" alt="Detailed concept 2 stepper turntable" loading="lazy" width="1275" height="1650">
+          <figcaption>Concept 2, stepper-driven turntable. The ball rides in a slot until it lines up with a drop chute.</figcaption>
+        </figure>
+        <figure><img src="img/detail3.jpg" alt="Detailed concept 3 stepper rotating ledge" loading="lazy" width="1275" height="1650">
+          <figcaption>Concept 3, stepper-driven rotating ledge. The ledge holding the ball tips down and drops it onto the ramp.</figcaption>
+        </figure>
+      </div>
+      <p class="cap">Figure 5. Detailed concepts (Homework 5 and the Module 6 design review).</p>
+      <p>I went with Concept 1 because it keeps the rolling-ball output which scored the best and it has the fewest moving parts. It was also the easiest to reset and I already had all the parts for it. Concepts 2 and 3 would have been fine as well. I've used steppers for some other projects in the past and like that they don't have as many backlash issues. That said, they added a turntable or a rotating ledge without really making the output any more reliable, so I ultimately just decided against them.</p>
+      <figure><img src="img/sketch.jpg" alt="Early hand sketch of the servo-pushed ball concept" width="1600" height="863" loading="lazy">
+        <figcaption>Figure 6. My original sketch of this idea from Homework 3. I left h1 and h2 as variables from the start because I didn't know the final input and output heights yet, and that ended up being really helpful.</figcaption>
+      </figure>
+
+      <p class="el">Element F: Application of STEM principles through analysis</p>
+      <h3>2.5 Analysis that drove the selection</h3>
+      <p>In Homework 5 I did three analyses to make actual design decisions instead of just checking numbers after the fact.</p>
+      <p><b>Falling-weight input energy.</b> Minjae said his falling weight would be about 1-3 lb dropping 1-2 ft, so I checked the energy with E = mgh and estimated the average force if it stopped over 10 mm (F ≈ E/d).</p>
+      <div class="scroll">
+        <table class="stack">
+          <thead>
+            <tr>
+              <th>Case</th>
+              <th class="n">Mass</th>
+              <th class="n">Drop</th>
+              <th class="n">E = mgh</th>
+              <th class="n">Force over 10 mm</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Low end</td>
+              <td class="n">0.454 kg</td>
+              <td class="n">0.305 m</td>
+              <td class="n">1.36 J</td>
+              <td class="n">136 N</td>
+            </tr>
+            <tr>
+              <td>High end</td>
+              <td class="n">1.361 kg</td>
+              <td class="n">0.610 m</td>
+              <td class="n">8.14 J</td>
+              <td class="n">814 N</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">Table 6. Falling-weight input energy (Homework 5).</p>
+      <p>Even the low end is way more than I would want going straight into a small momentary switch. The switch only takes about 1-1.5 N (I put it on a scale and it took around 100-150 g). Design decision: the falling weight would need to land on a supported plate or lever with a hard stop so the switch and breadboard don't take that load.</p>
+      <p><b>Ramp geometry and ball speed.</b> I treated the 25.4 mm steel ball as a solid sphere rolling without slipping:</p>
+      <div class="eq">
+        <div>mgh = &frac12;mv&sup2; + &frac12;I&omega;&sup2;, with I = &frac25;mr&sup2; and &omega; = v/r</div>
+        <div>v = &radic;(10gh/7) = &radic;[10(9.81)(0.050)/7] = 0.84 m/s</div>
+      </div>
+      <p>Design decision: start with a 150 mm ramp, a 50 mm drop, and a 50 mm output height. That gives about 0.84 m/s and fits the footprint.</p>
+      <p><b>Stepper torque for Concept 3.</b> With the 67.34 g ball about 25 mm from the shaft, τ = mgr = (0.661 N)(0.025 m) = 0.0165 N·m, or 0.033 N·m with a safety factor of 2. Pretty much any small stepper can do that, so torque wasn't the reason I didn't pick Concept 3. It was mostly the extra complexity.</p>
+      <p>These numbers also got checked by my neighbors in the Module 6 design review. Leticia compared my 0.84 m/s and 50 mm output with her design and said they would work.</p>
+    </div>
+  </section>
+
+  <!-- Phase 3 -->
+  <section class="band phase" id="phase3">
+    <div class="wrap">
+      <header><span class="num">3</span>
+        <h2>Detailed design, prototyping and simulation</h2>
+      </header>
+
+      <p class="el">Element G: Computational modeling of the concept assembly</p>
+      <h3>3.1 Final CAD assembly</h3>
+      <p>I modeled the final assembly in Fusion 360 with all of the parts I had included, so all I needed to do was check clearances and how everything fits together. There are three main printed parts. The main chassis holds the six 15 x 15 mm support pillars, the button mount, and the electronics. The curved ramp holds the ball, the servo, and the magnet. The button housing protects the switch in case my input is too strong, like I had mentioned before. Everything else I found in the McMaster-Carr catalog or online.</p>
+      <div class="two">
+        <figure><img src="img/final_render.jpg" alt="Final assembly render" width="1600" height="886" loading="lazy">
+          <figcaption>Figure 7. Final assembly (Homework 7).</figcaption>
+        </figure>
+        <figure><img src="img/final_section.jpg" alt="Final assembly section view" width="1600" height="837" loading="lazy">
+          <figcaption>Figure 8. Section view showing the button wire route, heat-set inserts, servo mount and the magnet under the ball.</figcaption>
+        </figure>
+      </div>
+      <div class="scroll">
+        <table class="stack">
+          <thead>
+            <tr>
+              <th>Part</th>
+              <th>Qty.</th>
+              <th>Type</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Main chassis</td>
+              <td>1</td>
+              <td>Custom, Bambu PLA Basic</td>
+              <td>Drawing P01</td>
+            </tr>
+            <tr>
+              <td>Ramp</td>
+              <td>1</td>
+              <td>Custom, Bambu PLA Basic</td>
+              <td>Drawing P02</td>
+            </tr>
+            <tr>
+              <td>Button housing</td>
+              <td>1</td>
+              <td>Modified, Bambu PLA Basic</td>
+              <td>Started from MakerWorld model 628744, new tabs and M2 holes, drawing P03</td>
+            </tr>
+            <tr>
+              <td>ELEGOO UNO R3</td>
+              <td>1</td>
+              <td>Already owned</td>
+              <td>Controller</td>
+            </tr>
+            <tr>
+              <td>Mini breadboard</td>
+              <td>1</td>
+              <td>Already owned</td>
+              <td>170-point</td>
+            </tr>
+            <tr>
+              <td>SG90 micro servo</td>
+              <td>1</td>
+              <td>Already owned</td>
+              <td>The electrical-to-rotational conversion</td>
+            </tr>
+            <tr>
+              <td>Momentary tactile switch</td>
+              <td>1</td>
+              <td>Already owned</td>
+              <td>6 x 6 mm, about 1-1.5 N to press</td>
+            </tr>
+            <tr>
+              <td>Steel ball</td>
+              <td>1</td>
+              <td>Already owned</td>
+              <td>25.4 mm chrome steel, 67.34 g measured</td>
+            </tr>
+            <tr>
+              <td>Neodymium magnet</td>
+              <td>1</td>
+              <td>Already owned</td>
+              <td>6 x 2 mm, 5.98 mm measured</td>
+            </tr>
+            <tr>
+              <td>M2 brass heat-set inserts</td>
+              <td>4</td>
+              <td>Already owned</td>
+              <td>Two for the button housing, two for the servo</td>
+            </tr>
+            <tr>
+              <td>M2 bolts</td>
+              <td>4</td>
+              <td>Already owned</td>
+              <td>One fastener size for the whole build</td>
+            </tr>
+            <tr>
+              <td>Jumper wires</td>
+              <td>4</td>
+              <td>Already owned</td>
+              <td>Routed through the chassis</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">Table 7. Bill of materials. The Homework 6 BOM came out to $54.81 before shipping if I bought everything new, but I already had all of it on hand.</p>
+
+      <h3>3.2 How the design evolved</h3>
+      <p>The CAD went through three more rounds after I picked the concept.</p>
+      <p><b>Homework 6, first full model and drawings.</b> I split the ramp and the base into two parts that slide together, mostly so neither one needed a ton of support material and to get the print orientations right.</p>
+      <div class="two">
+        <figure><img src="img/hw6_cad.jpg" alt="Homework 6 CAD" width="878" height="639" loading="lazy">
+          <figcaption>Figure 9. Homework 6 CAD.</figcaption>
+        </figure>
+        <figure><img src="img/hw6_section.jpg" alt="Homework 6 section" width="933" height="537" loading="lazy">
+          <figcaption>Figure 10. Homework 6 section. Input and output both at 50 mm.</figcaption>
+        </figure>
+      </div>
+      <p><b>Homework 7, design for manufacturing and assembly.</b> I swapped the sharp corners under the ramp for R5 arches and fillets. That saved about 30 g of support material in the slicer without moving the ramp at all. I also went from four different fastener types down to one (M2 bolts into brass heat-set inserts), gave the button housing an actual screwed in mounting system, added a wire route through the chassis, and added a small magnet so the ball stays still between runs or if my system gets bumped.</p>
+      <div class="two">
+        <figure><img src="img/supports_before.jpg" alt="Ramp underside before" width="1154" height="996" loading="lazy">
+          <figcaption>Figure 11. Ramp underside before, sharp overhangs.</figcaption>
+        </figure>
+        <figure><img src="img/supports_after.jpg" alt="Ramp underside after with R5 arches" width="1001" height="777" loading="lazy">
+          <figcaption>Figure 12. After, with R5 arches and fillets around the sockets.</figcaption>
+        </figure>
+      </div>
+      <div class="three">
+        <figure><img src="img/servo_section.jpg" alt="Servo mount section" width="1247" height="1103" loading="lazy">
+          <figcaption>Figure 13. Servo mount with M2 heat-set inserts.</figcaption>
+        </figure>
+        <figure><img src="img/wire_route.jpg" alt="Wire route section" width="1010" height="927" loading="lazy">
+          <figcaption>Figure 14. Ø3 mm wire route with about 2 mm of wall on each side.</figcaption>
+        </figure>
+        <figure><img src="img/magnet.jpg" alt="Magnet under the ball" width="1600" height="916" loading="lazy">
+          <figcaption>Figure 15. Ø6 x 2 mm magnet recess under the ball's starting spot.</figcaption>
+        </figure>
+      </div>
+      <p><b>Homework 9, design for 3D printing.</b> I went back through every part and added notes to the drawings for anything specific to printing. The ramp sockets are 15.3 mm over 15 mm pillars so the fit doesn't depend on two printed parts coming out the exact same size. I'm sticking with PLA for the prototype because it shrinks a lot less than ABS, and ABS is messier and harder to print on my setup. That said, for high volume I'd switch all three parts to injection-molded ABS.</p>
+      <div class="three">
+        <figure><img src="img/dwg_main_chassis.jpg" alt="Main chassis drawing" width="2000" height="1545" loading="lazy">
+          <figcaption>Figure 16. P01 Main chassis, Rev C.</figcaption>
+        </figure>
+        <figure><img src="img/dwg_ramp.jpg" alt="Ramp drawing" width="2000" height="1545" loading="lazy">
+          <figcaption>Figure 17. P02 Ramp, Rev C.</figcaption>
+        </figure>
+        <figure><img src="img/dwg_button_housing.jpg" alt="Button housing drawing" width="2000" height="1545" loading="lazy">
+          <figcaption>Figure 18. P03 Button housing, Rev B.</figcaption>
+        </figure>
+      </div>
+      <figure><img src="img/a01.jpg" alt="Final assembly drawing" width="2000" height="1538" loading="lazy">
+        <figcaption>Figure 19. Final assembly drawing A01, showing the 109.7 mm ball start height and the 50 mm output.</figcaption>
+      </figure>
+      <p>Pretty much everything that can be modeled with math has been: ball speed and timing, the ramp load and deflection, the input energy, the output energy for Leticia, and the servo torque. A few things are hard to calculate and really need a physical check or someone else to look at it, like how hard the magnet actually holds the ball, and how the tolerances come out on my printer. Those are covered in the checks below and the feedback in Element J.</p>
+
+      <p class="el">Element H: Full physics and engineering analysis</p>
+      <h3>3.3 Final analysis</h3>
+      <p>Once the geometry was decided in Homework 7, I redid the numbers using measured values from the CAD. The start height had gone up since the Homework 5 sketch, so the ball now drops 59.7 mm (109.7 mm at the start to the 50 mm output, measured to the center of the ball).</p>
+      <div class="eq">
+        <div>v = &radic;(10gh/7) = &radic;[(10/7)(9.81)(0.0597)] = 0.915 m/s</div>
+        <div>Ball-center path: 146.16 mm curve + 20.00 mm straight = 166.16 mm</div>
+        <div>a<sub>eq</sub> = v&sup2;/2s = 2.52 m/s&sup2;, t = v/a<sub>eq</sub> = 0.363 s</div>
+      </div>
+      <p>I used the spline tool to model the ramp, so the calculation was just an assumption. The chart below shows how the ideal exit speed changes with drop height, which is the variable I have set up in Fusion.</p>
+      <div class="fig" id="vfig" style="position:relative;min-height:300px;border:1px solid var(--rule)"><svg id="vsvg" role="img" aria-label="Ideal ball exit speed versus drop height" style="position:absolute;inset:0;width:100%;height:100%"></svg></div>
+      <p class="cap" style="margin-top:6px">Figure 20. Ideal exit speed vs. drop height for a solid sphere rolling without slipping. The Homework 5 starting geometry (50 mm, 0.84 m/s) and the final design (59.7 mm, 0.915 m/s) are marked.</p>
+
+      <p><b>Ramp load and stiffness.</b> The biggest load on the ramp is at the bottom of the curve, where the ball's weight adds to the centripetal force:</p>
+      <div class="eq">
+        <div>N<sub>max</sub> = mg + mv&sup2;/R = (0.0673)(9.81) + (0.0673)(0.915&sup2;)/(0.1813) = 0.97 N</div>
+        <div>Simply supported, 83.7 mm span, 27.4 x 4.0 mm section, E = 2750 MPa (Bambu PLA)</div>
+        <div>&sigma;<sub>max</sub> = Mc/I = 0.278 MPa, &delta;<sub>max</sub> = PL&sup3;/48EI = 0.030 mm</div>
+      </div>
+      <p>That stress is nowhere close to the 76 MPa bending strength Bambu lists for their PLA, so I kept the 4 mm ramp thickness and didn't add any material.</p>
+      <p><b>Output energy for Leticia.</b> Her system needed about 0.79 N to push her slider 5 mm, which is only about 0.004 J. My ball has mgh = (0.0673)(9.81)(0.0597) = 0.039 J at the bottom of the ramp, so roughly 10 times what she needs before any losses. This shouldn’t be an issue.</p>
+      <div class="scroll">
+        <table class="stack">
+          <thead>
+            <tr>
+              <th>Check</th>
+              <th>Result</th>
+              <th>What it means for the design</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Ball exit speed</td>
+              <td>0.915 m/s ideal</td>
+              <td>Keep the current height and the 50 mm output</td>
+            </tr>
+            <tr>
+              <td>Time down the ramp</td>
+              <td>0.363 s</td>
+              <td>Whole subsystem should run in about 1-2 s with servo travel</td>
+            </tr>
+            <tr>
+              <td>Ramp load and bending</td>
+              <td>0.97 N, 0.278 MPa, 0.030 mm</td>
+              <td>4 mm track is plenty, no added material</td>
+            </tr>
+            <tr>
+              <td>Output energy vs. Leticia's input</td>
+              <td>0.039 J available vs. 0.004 J needed</td>
+              <td>About 10x margin before losses</td>
+            </tr>
+            <tr>
+              <td>Falling-weight input (Homework 5)</td>
+              <td>136-814 N over 10 mm</td>
+              <td>Protect the switch with a hard stop if the input stays a weight</td>
+            </tr>
+            <tr>
+              <td>Servo vs. magnet (physical check)</td>
+              <td>SG90 pushed the ball off the magnet with no problem</td>
+              <td>Magnet is the right strength, ball stays put but still releases</td>
+            </tr>
+            <tr>
+              <td>Printability (slicer)</td>
+              <td>About 30 g less support with the R5 arches</td>
+              <td>Arches kept, ramp position unchanged</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">Table 8. Analysis and test summary (Homeworks 5, 7 and 9).</p>
+      <p>Overall, everything says the design should work as drawn with plenty of room for error. The real ball will be a little slower than 0.915 m/s because of friction and rolling resistance, but even with a big loss there is still plenty of energy for Leticia. If something does come up short, the ramp height and button location are both variables in Fusion, so the fix is super easy to apply and the whole model just updates around it.</p>
+
+      <p class="el">Element I: Simulation and computational testing plan</p>
+      <h3>3.4 Simulation plan</h3>
+      <p>There are five functions that have to work, so I built the simulation plan around those. Each one comes back to one of the high priority requirements from Phase 1.</p>
+      <p><b>Button gets pressed.</b> This one depends on Minjae’s final design. Once I know how heavy his ball is and how fast it’s moving, I can check how hard it hits the button. The switch only needs about 1.5 N, so as long as the ball actually lands on the 18 x 18 mm button face it should be reliable.</p>
+      <p><b>Servo pushes the ball off.</b> I’d set up a motion study in Fusion with a joint on the servo horn just to make sure the arm swings through without hitting anything and actually reaches the ball. I’ve already checked this but it would be neat to see the motions working. I’d also measure how hard the magnet holds onto the ball with a scale and compare that to what the servo is rated for. I already tried it by hand and the servo pushes it off no problem, but it would be nice to have the numbers.</p>
+      <p><b>Ball rolls down the ramp.</b> My hand calcs say about 0.915 m/s at the exit and 0.363 s down the ramp, but that’s with no friction. I’d run a simulation with gravity and some rolling friction on the actual ramp to see how much slower it really is, and make sure the ball stays centered and comes out at 50 mm.</p>
+      <p><b>Ramp holds up.</b> This would be a static stress study in Fusion with the ramp held at the six sockets and about 1 N at the worst spot on the track. My hand calc already showed about 0.03 mm of deflection, so this is mostly just to confirm it.</p>
+      <p><b>Handoff to Leticia.</b> Once I have the real exit speed from the friction simulation, I can redo the energy at the end of the ramp and compare it to what her input needs. Right now it’s about 10 times more than she needs, so I’m not too worried about this one.</p>
+
+      <p>A couple of the requirements can't really be simulated, like reset time and build time. Those just get tested by building it and timing it. Resetting should just be setting the ball back on the magnet, so it should be well under the 30 s target. Also, I’ll program the servo so it pushes the ball off with the first press, and then resets itself with a second.</p>
+    </div>
+  </section>
+
+  <!-- Phase 4 -->
+  <section class="band phase" id="phase4">
+    <div class="wrap">
+      <header><span class="num">4</span>
+        <h2>Evaluation, reflection and recommendations</h2>
+      </header>
+
+      <p class="el">Element J: Documentation of external evaluation</p>
+      <h3>4.1 Feedback from others</h3>
+      <p>Since my subsystem is in the middle of the chain, most of the outside feedback came from the people on either side of me, and it changed my design a few times.</p>
+      <p><b>Minjae (#24), Modules 4 and 5.</b> Minjae gave three possible outputs early on: a rolling ball, a push, or a falling weight. I used those as my three inputs for the nine concepts. He then picked a falling weight of about 1-3 lb dropping 1-2 ft, and when I ran the numbers on that it was way too much force for my switch, so I knew I’d need a hard stop if that’s what I ended up getting. That said, the last drawings I have seen from Minjae are a rolling ball output, so my current model reflects that. Like I mentioned, this is easy for me to change, but I would prefer the rolling ball as it is a much more conservative force for the parts I am using.</p>
+      <p><b>Minjae (#24), Module 6.</b> After looking at his concept sketches, like I mentioned, it looked like the falling weight was used inside his system to release a ball, and his actual output was a rolling ball. I am still yet to get a firm answer, so I designed around a rolling ball hitting my button and kept the button location as a variable in case it changes.</p>
+      <p><b>Leticia (#26), Module 6.</b> Leticia said my 0.84 m/s ball speed and 50 mm output height would work with her receiving track. She also asked for the ball specs so she could test with the same one, so I sent her my caliper and scale measurements (25.40 mm, 67.34 g) and she confirmed it would work.</p>
+      <p><b>Dr. Kang, homework feedback.</b> Most of Dr. Kang’s comments were confirming my work was neat and followed the assignment requirements. None of them asked for corrections, so I kept doing my analysis and drawings the same way for the rest of the project.</p>
+
+      <p>Dr. Kang's feedback was mostly confirmation instead of corrections, so most of my actual design changes came from my neighbors. The biggest thing I took from all of this is how much the interfaces drive everything. Leticia's feedback locked my output in early, which made everything after that easier. The input never really settled, but like I mentioned it is easy for me to change.</p>
+
+      <p class="el">Element K: Reflection on the design project</p>
+      <h3>4.2 Reflection</h3>
+      <p>At the start of the term I set three goals: compare concepts before committing to anything, use analysis to check my design decisions, and make sure my subsystem works with the people next to me. Looking back at each part of the project:</p>
+      <p><b>Planning (Module 1).</b> The Gantt chart was mostly useful for seeing how all of the homework stacked up. I didn't realize how much the later modules would build on each other, since every one of them seemed to go back and fine tune the same three parts.</p>
+      <figure><img src="img/gantt.jpg" alt="Project Gantt chart" width="2000" height="625" loading="lazy">
+        <figcaption>Figure 21. My Homework 1 Gantt chart for the term.</figcaption>
+      </figure>
+      <p><b>Requirements (Modules 2 and 3).</b> The House of Quality was probably the trickiest piece for me. I understand the importance of it but I have more experience with FMEAs than HoQs. It was nice though since it ended up deciding my final concept.</p>
+      <p><b>Concepts and selection (Modules 4 and 5).</b> This is probably where I think I made the most improvement. I have a bad habit of jumping right into the build process, so taking the time to sketch the nine concepts and score them made me actually think about all of the options like the turntable and the rotating ledge. That said, I still ended up picking the one I liked from the start.</p>
+      <p><b>Drawings and DFM (Modules 6 and 7).</b> Homework 7 was the most useful step for the actual design. Going down to one fastener size, adding inserts, and routing the wires inside the chassis made this something I'd actually want to build, not just a CAD model. The drawings also took more revisions than I expected, and I didn't catch a wrong hole callout on the ramp until Homework 9.</p>
+      <p><b>Advanced manufacturing (Module 9).</b> I do a lot of 3D printing already, so this module was more about writing down decisions I already make out of habit. For example, sometimes clearances might be off or I might have to drill out a hole. Having to explain them was still useful though.</p>
+      <p><b>Analysis and simulation (Modules 5-10).</b> The hand calcs were quick and gave me a lot of confidence in the design. Simulation is still the area I want to get better at, which is pretty much what I guessed in Homework 1. I'm also taking FEA this term, so the two classes helped each other out.</p>
+      <div class="note"><b>Lessons learned for anyone doing this project next:</b> Maybe set up a line of communication with the students around you. I didn’t do this, and it was probably the biggest grey area of this project. I felt like there should have been a bit more discussion. Also, I thought keeping everything as a variable in your design helps out with that.</div>
+
+      <p class="el">Element L: Designer's recommendations</p>
+      <h3>4.3 Recommendations</h3>
+      <p><b>Build and test the actual prototype.</b> The next step is to print all three parts from the HW9 drawings, put it together, and run it a bunch of times to test the reliability. I’d check the success rate, the exit speed (a slow-motion video next to a ruler would work), and the reset time. Testing with the whole chain depends on everyone else finishing too, which doesn’t look like it will happen given the time frame.</p>
+      <p><b>Lock in the input early.</b> If I did this again I’d try to agree on the input type, mass, speed, and location with the person before me in writing by Module 5, and share my CAD files with the other students to check that they actually interface with each other. I’d still keep it as a variable though, since designs change and I think that is just good practice.</p>
+      <p><b>Run the simulation plan.</b> I’d start with the ramp friction simulation because it is the most “unsolved” part of my hand calcs, but it is more than likely negligible. Then I’d check the servo motion study and the stress study. One thing I am unsure of is if Fusion’s motion studies are kinematic, so the ball might need a separate simulation.</p>
+      <p><b>Measure how hard the magnet holds the ball.</b> Pushing the ball off the ledge with a scale could get that number. Then I can compare that to what my servo can push.</p>
+      <p><b>Upgrade the ramp material if needed.</b> If the ramp chips or the sockets wear out after a lot of runs, I’d reprint it in PETG or PETG-CF (a carbon fiber reinforced filament). The loads are really small though, and PLA will be plenty for the use case of this system.</p>
+
+    </div>
+  </section>
+
+  <style>
+    footer {
+      border-top: 1.5px solid var(--ink);
+      background: var(--plane)
+    }
+
+    footer .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap
+    }
+
+    footer a {
+      font-weight: 600;
+      text-decoration: none
+    }
+  </style>
+  <footer class="band">
+    <div class="wrap">
+      <div class="row">
+        <a href="#prev-link">&larr; Previous: #24 Minjae Kim</a>
+        <a href="#top">Back to top</a>
+        <a href="#next-link">Next: #26 Leticia Flores-Zavala &rarr;</a>
+      </div>
+      <p style="margin-top:18px;font-size:14px;color:var(--mute)">Gavin Stein, Oregon State University Ecampus. ME 382 Introduction to Design, Fall 2026. Benchmark sources: <a href="https://www.ravensburger.us/en-US/products/gravitrax/gravitrax-starter-sets/starterset-22410">Ravensburger GraviTrax</a>, <a href="https://www.reddit.com/r/GravitraxTracks/comments/17t3gym/">r/GravitraxTracks</a>, <a href="https://www.scholastic.ca/our-books/book/lego-chain-reactions-9780545703307">Scholastic LEGO Chain Reactions</a>, <a href="https://www.walmart.com/ip/44105905">Walmart listing</a>, <a href="https://www.elenco.com/wp-content/uploads/2024/12/Toy-Catalog_2025_F.pdf">Elenco Snap Circuits catalog</a>, <a href="https://www.target.com/p/-/A-90647236">Target listing</a>.</p>
+    </div>
+  </footer>
+
+  <style>
+    #lb {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 10, 10, .88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+      padding: 3vw;
+      cursor: zoom-out
+    }
+
+    #lb.on {
+      display: flex
+    }
+
+    #lb img {
+      max-width: 100%;
+      max-height: 100%;
+      background: #fff
+    }
+  </style>
+  <div id="lb" role="dialog" aria-label="Enlarged figure"><img alt=""></div>
+
+  <script>
+    {
+      // priority bars from House of Quality importance sums
+      const prio = [
+        ["Reliable over repeated runs", 1.85],
+        ["Safety", 1.35],
+        ["Clear documentation", 1.30],
+        ["Easy to reset", 1.00],
+        ["Buildable with my tools", 0.90],
+        ["Original 3D-print design", 0.85],
+        ["Reasonable size", 0.85],
+        ["Interesting and original", 0.80],
+        ["Predictable output", 0.75],
+        ["Material and cost efficiency", 0.75],
+        ["Accepts input variation", 0.60]
+      ];
+      const tot = prio.reduce((a, b) => a + b[1], 0),
+        mx = prio[0][1];
+      document.getElementById('prio').innerHTML = prio.map(([n, v]) => `<div class="bar"><span>${n}</span><i style="width:${(v/mx*55).toFixed(1)}%"></i><em>${(v/tot*100).toFixed(1)}%</em></div>`).join('');
+      // velocity vs drop height chart
+      const s = document.getElementById('vsvg');
+      const draw = () => {
+        const W = s.clientWidth,
+          H = s.clientHeight;
+        if (!W || !H) return;
+        const small = W < 520,
+          L = small ? 40 : 56,
+          R = 16,
+          T = 18,
+          B = small ? 40 : 46;
+        const css = getComputedStyle(document.documentElement);
+        const ink = css.getPropertyValue('--ink').trim() || '#151515',
+          mute = css.getPropertyValue('--mute').trim() || '#666',
+          acc = css.getPropertyValue('--acc').trim() || '#d9480f',
+          rule = css.getPropertyValue('--rule').trim() || '#ccc';
+        const hx = h => L + (h / 120) * (W - L - R),
+          vy = v => H - B - (v / 1.4) * (H - T - B),
+          v = h => Math.sqrt(10 * 9.81 * h / 1000 / 7);
+        let g = '';
+        for (const t of [0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4]) {
+          if (small && (t * 10) % 4) continue;
+          g += `<line x1="${L}" x2="${W-R}" y1="${vy(t)}" y2="${vy(t)}" stroke="${rule}"/><text x="${L-8}" y="${vy(t)+4}" text-anchor="end" font-size="12" fill="${mute}">${t.toFixed(1)}</text>`
+        }
+        for (const t of [0, 20, 40, 60, 80, 100, 120]) {
+          if (small && t % 40) continue;
+          g += `<text x="${hx(t)}" y="${H-B+18}" text-anchor="middle" font-size="12" fill="${mute}">${t}</text>`
+        }
+        let d = '';
+        for (let h = 0; h <= 120; h += 1) d += (h ? 'L' : 'M') + hx(h).toFixed(1) + ' ' + vy(v(h)).toFixed(1);
+        g += `<path d="${d}" fill="none" stroke="${ink}" stroke-width="2"/>`;
+        const pts = [
+          [50, 'HW5 start: 0.84 m/s', mute],
+          [59.7, 'Final: 0.915 m/s', acc]
+        ];
+        pts.forEach(([h, lab, c], i) => {
+          const x = hx(h),
+            y = vy(v(h));
+          g += `<line x1="${x}" x2="${x}" y1="${y}" y2="${H-B}" stroke="${c}" stroke-dasharray="4 3"/><circle cx="${x}" cy="${y}" r="5" fill="${c}"/><text x="${x+(i?10:-10)}" y="${y+(i?24:-12)}" text-anchor="${i?'start':'end'}" font-size="13" font-weight="600" fill="${c}">${lab}</text>`
+        });
+        g += `<text x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="${mute}">Drop height to ball center (mm)</text><text transform="translate(13 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle" font-size="12" fill="${mute}">Exit speed (m/s)</text>`;
+        s.innerHTML = g;
+      };
+      const ro = new ResizeObserver(draw);
+      ro.observe(s);
+      // click to enlarge figures
+      const lb = document.getElementById('lb'),
+        li = lb.querySelector('img');
+      document.addEventListener('click', e => {
+        const im = e.target.closest('figure img');
+        if (im) {
+          li.src = im.src;
+          li.alt = im.alt;
+          lb.classList.add('on')
+        } else if (e.target.closest('#lb')) lb.classList.remove('on')
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') lb.classList.remove('on')
+      });
+    }
+  </script>
+</body>
+
+</html>
